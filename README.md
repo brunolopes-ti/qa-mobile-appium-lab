@@ -2,7 +2,7 @@
 
 Projeto prático de testes mobile Android utilizando Appium, WebdriverIO e JavaScript.
 
-O objetivo é demonstrar conhecimentos em testes mobile, automação Android, validação de elementos, execução de testes em dispositivo real, documentação técnica e organização de evidências.
+O objetivo é demonstrar conhecimentos em testes mobile, automação Android, execução em dispositivo real, validação de tela, captura de evidências, organização com Page Object e documentação técnica.
 
 ---
 
@@ -23,7 +23,7 @@ O objetivo é demonstrar conhecimentos em testes mobile, automação Android, va
 
 ## Objetivo do projeto
 
-Criar uma suíte inicial de testes mobile para aplicação Android, contemplando:
+Criar uma suíte inicial de testes mobile para Android, contemplando:
 
 - Configuração de ambiente Appium;
 - Execução em dispositivo Android real;
@@ -31,6 +31,7 @@ Criar uma suíte inicial de testes mobile para aplicação Android, contemplando
 - Validação de abertura de aplicativo Android;
 - Validação de carregamento de tela;
 - Execução de rolagem em tela mobile;
+- Aplicação do padrão Page Object;
 - Captura de evidências;
 - Documentação técnica no GitHub.
 
@@ -64,6 +65,7 @@ qa-mobile-appium-lab/
 │       └── ct-03-rolagem-configuracoes.png
 │
 ├── pages/
+│   └── SettingsPage.js
 │
 ├── tests/
 │   └── android-settings.spec.js
@@ -108,6 +110,26 @@ Evidência gerada:
 
 ---
 
+## Page Object
+
+O projeto utiliza o padrão Page Object para separar as ações da tela dos testes automatizados.
+
+Arquivo:
+
+- `pages/SettingsPage.js`
+
+Responsabilidades da Page Object:
+
+- Abrir o aplicativo de Configurações;
+- Obter o pacote atual do aplicativo;
+- Obter o conteúdo da tela;
+- Realizar rolagem;
+- Salvar screenshots como evidência.
+
+Essa estrutura melhora a organização, manutenção e reutilização do código dos testes.
+
+---
+
 ## Configuração do ambiente
 
 Antes da execução, é necessário ter instalado e configurado:
@@ -145,21 +167,11 @@ RQCY6015ELP     device
 
 ---
 
-## Executar o servidor Appium
+## Execução dos testes
 
-Em um terminal, iniciar o servidor Appium com permissão para comandos ADB:
+O projeto está configurado para iniciar o Appium automaticamente por meio do WebdriverIO Appium Service.
 
-```bash
-npx appium --allow-insecure=uiautomator2:adb_shell
-```
-
-Esse terminal deve permanecer aberto durante a execução dos testes.
-
----
-
-## Executar os testes mobile
-
-Em outro terminal, executar:
+Para executar os testes mobile:
 
 ```bash
 npm run mobile
@@ -213,7 +225,9 @@ Este projeto demonstra conhecimentos práticos em:
 - Uso do driver UiAutomator2;
 - Execução de testes em dispositivo Android real;
 - Integração com WebdriverIO;
+- Uso do WebdriverIO Appium Service;
 - Escrita de testes automatizados em JavaScript;
+- Aplicação do padrão Page Object;
 - Uso de ADB;
 - Captura de screenshots como evidência;
 - Organização de projeto de automação mobile;
@@ -229,7 +243,7 @@ Projeto em desenvolvimento.
 Próximas evoluções previstas:
 
 - Adicionar novos cenários mobile;
-- Criar Page Objects;
 - Testar aplicativo Android de exemplo;
-- Melhorar organização dos testes;
-- Ampliar documentação e evidências.
+- Ampliar a cobertura de testes;
+- Melhorar a organização das evidências;
+- Evoluir documentação técnica.
