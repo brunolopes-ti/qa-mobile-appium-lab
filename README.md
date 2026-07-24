@@ -236,14 +236,14 @@ Este projeto demonstra conhecimentos práticos em:
 
 ---
 
-## Status
+## Status  
 
-Projeto em desenvolvimento.
+Projeto finalizado como laboratório prático de automação mobile Android com Appium, WebdriverIO e JavaScript.  
 
-Próximas evoluções previstas:
+Próximas evoluções possíveis:  
 
-- Adicionar novos cenários mobile;
-- Testar aplicativo Android de exemplo;
-- Ampliar a cobertura de testes;
-- Melhorar a organização das evidências;
-- Evoluir documentação técnica.
+- Adicionar novos cenários mobile;  
+- Testar aplicativo Android de exemplo;  
+- Ampliar a cobertura de testes;  
+- Melhorar a organização das evidências;  
+- Evoluir documentação técnica.  
