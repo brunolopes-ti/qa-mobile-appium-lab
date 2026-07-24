@@ -1,31 +1,23 @@
 const assert = require('assert');
 const fs = require('fs');
+const path = require('path');
+const SettingsPage = require('../pages/SettingsPage');
+
+const evidenciasDir = path.resolve(__dirname, '../docs/evidencias');
 
 describe('Android Settings - Testes Mobile com Appium', () => {
   before(async () => {
-    fs.mkdirSync('./docs/evidencias', { recursive: true });
+    fs.mkdirSync(evidenciasDir, { recursive: true });
   });
 
   beforeEach(async () => {
-    await driver.execute('mobile: shell', {
-      command: 'am',
-      args: ['force-stop', 'com.android.settings']
-    });
-
-    await driver.pause(1000);
-
-    await driver.execute('mobile: shell', {
-      command: 'am',
-      args: ['start', '-a', 'android.settings.SETTINGS']
-    });
-
-    await driver.pause(2000);
+    await SettingsPage.abrirConfiguracoes();
   });
 
   it('CT-01 - Deve abrir o aplicativo de Configurações do Android', async () => {
-    const currentPackage = await driver.getCurrentPackage();
+    const currentPackage = await SettingsPage.obterPacoteAtual();
 
-    await driver.saveScreenshot('./docs/evidencias/ct-01-configuracoes-aberta.png');
+    await SettingsPage.salvarEvidencia('ct-01-configuracoes-aberta.png');
 
     assert.strictEqual(
       currentPackage,
@@ -35,9 +27,9 @@ describe('Android Settings - Testes Mobile com Appium', () => {
   });
 
   it('CT-02 - Deve validar que a tela de Configurações carregou conteúdo', async () => {
-    const pageSource = await driver.getPageSource();
+    const pageSource = await SettingsPage.obterConteudoTela();
 
-    await driver.saveScreenshot('./docs/evidencias/ct-02-conteudo-configuracoes.png');
+    await SettingsPage.salvarEvidencia('ct-02-conteudo-configuracoes.png');
 
     assert.ok(
       pageSource.length > 1000,
@@ -46,22 +38,11 @@ describe('Android Settings - Testes Mobile com Appium', () => {
   });
 
   it('CT-03 - Deve realizar rolagem na tela de Configurações', async () => {
-    const tamanhoTela = await driver.getWindowSize();
+    await SettingsPage.realizarRolagem();
 
-    await driver.execute('mobile: scrollGesture', {
-      left: Math.floor(tamanhoTela.width * 0.1),
-      top: Math.floor(tamanhoTela.height * 0.3),
-      width: Math.floor(tamanhoTela.width * 0.8),
-      height: Math.floor(tamanhoTela.height * 0.5),
-      direction: 'down',
-      percent: 0.75
-    });
+    await SettingsPage.salvarEvidencia('ct-03-rolagem-configuracoes.png');
 
-    await driver.pause(1000);
-
-    await driver.saveScreenshot('./docs/evidencias/ct-03-rolagem-configuracoes.png');
-
-    const currentPackage = await driver.getCurrentPackage();
+    const currentPackage = await SettingsPage.obterPacoteAtual();
 
     assert.strictEqual(
       currentPackage,
