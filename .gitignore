@@ -1,0 +1,8 @@
+node_modules/  
+logs/  
+allure-results/  
+allure-report/  
+.wdio/  
+*.log  
+.DS_Store  
+Thumbs.db  
