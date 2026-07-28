@@ -150,6 +150,22 @@ Também é necessário ativar no dispositivo Android:
 
 ---
 
+## Instalação das dependências
+
+Após clonar o repositório, instalar as dependências do projeto:
+
+```bash
+npm install
+```
+
+Caso necessário, instalar o driver UiAutomator2 do Appium:
+
+```bash
+npx appium driver install uiautomator2
+```
+
+---
+
 ## Verificar dispositivo conectado
 
 Com o celular conectado via USB, executar:
@@ -201,6 +217,18 @@ ct-02-conteudo-configuracoes.png
 ct-03-rolagem-configuracoes.png
 ```
 
+### CT-01 — Configurações aberta
+
+![CT-01](docs/evidencias/ct-01-configuracoes-aberta.png)
+
+### CT-02 — Conteúdo da tela de Configurações
+
+![CT-02](docs/evidencias/ct-02-conteudo-configuracoes.png)
+
+### CT-03 — Rolagem na tela de Configurações
+
+![CT-03](docs/evidencias/ct-03-rolagem-configuracoes.png)
+
 ---
 
 ## Exemplo de resultado da execução
@@ -236,14 +264,14 @@ Este projeto demonstra conhecimentos práticos em:
 
 ---
 
-## Status  
+## Status
 
-Projeto finalizado como laboratório prático de automação mobile Android com Appium, WebdriverIO e JavaScript.  
+Projeto finalizado como laboratório prático de automação mobile Android com Appium, WebdriverIO e JavaScript.
 
-Próximas evoluções possíveis:  
+Próximas evoluções possíveis:
 
-- Adicionar novos cenários mobile;  
-- Testar aplicativo Android de exemplo;  
-- Ampliar a cobertura de testes;  
-- Melhorar a organização das evidências;  
-- Evoluir documentação técnica.  
+- Adicionar novos cenários mobile;
+- Testar aplicativo Android de exemplo;
+- Ampliar a cobertura de testes;
+- Melhorar a organização das evidências;
+- Evoluir documentação técnica.
