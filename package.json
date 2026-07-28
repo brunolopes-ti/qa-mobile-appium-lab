@@ -1,15 +1,25 @@
 {
   "name": "qa-mobile-appium-lab",
   "version": "1.0.0",
-  "description": "",
+  "description": "Projeto prático de automação de testes mobile Android com Appium, WebdriverIO e JavaScript em dispositivo real.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run mobile",
     "mobile": "wdio run ./config/wdio.android.conf.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "qa",
+    "software-testing",
+    "mobile-testing",
+    "android-testing",
+    "appium",
+    "webdriverio",
+    "javascript",
+    "uiautomator2",
+    "test-automation"
+  ],
+  "author": "Bruno Ramos Lopes",
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
     "@wdio/appium-service": "^9.30.0",
